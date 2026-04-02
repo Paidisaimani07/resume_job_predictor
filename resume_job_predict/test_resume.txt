@@ -1,0 +1,46 @@
+JOHN DOE
+john.doe@email.com | (555) 123-4567
+LinkedIn: linkedin.com/in/johndoe | GitHub: github.com/johndoe
+
+PROFESSIONAL SUMMARY
+Experienced Full Stack Developer with 5+ years developing web applications using React, Node.js, and Python.
+Proficient in cloud technologies (AWS), containerization (Docker), and DevOps practices.
+
+SKILLS
+Technical Skills:
+- Languages: JavaScript, Python, Java, SQL
+- Frontend: React, TypeScript, HTML5, CSS3, Redux
+- Backend: Node.js, Express.js, Python, Django, FastAPI
+- Databases: PostgreSQL, MongoDB, MySQL
+- Cloud & DevOps: AWS, Docker, Kubernetes, CI/CD pipelines
+- Tools: Git, Webpack, Jest, Linux
+
+EXPERIENCE
+Senior Full Stack Developer | Tech Company Inc. | 2020 - Present
+- Developed and maintained multiple React applications serving 50k+ users
+- Built microservices using Node.js and Express
+- Implemented CI/CD pipelines using GitHub Actions and Jenkins
+- Mentored 3 junior developers
+
+Full Stack Developer | StartUp XYZ | 2018 - 2020
+- Created responsive web interfaces using React and Redux
+- Developed RESTful APIs using Node.js
+- Managed PostgreSQL database optimization
+- Deployed applications to AWS using Docker and Kubernetes
+
+Junior Developer | Web Solutions | 2017 - 2018
+- Built web applications using React and JavaScript
+- Wrote unit tests using Jest
+- Participated in code reviews
+
+EDUCATION
+Bachelor of Science in Computer Science
+University of Technology | 2017
+
+CERTIFICATIONS
+- AWS Certified Solutions Architect
+- Docker Certified Associate
+
+PROJECTS
+- E-commerce Platform: React frontend, Node.js backend, PostgreSQL database, deployed on AWS
+- Real-time Chat Application: Built with Socket.io, React, and Express

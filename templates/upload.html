@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume & Job Matcher</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            width: 400px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            margin-bottom: 20px;
+        }
+        input[type="file"] {
+            margin: 10px 0;
+        }
+        button {
+            background-color: #007BFF;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .note {
+            font-size: 12px;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📄 Resume & Job Matcher</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        
+        <label><strong>Upload Resume</strong></label><br>
+        <input type="file" name="resume" accept=".pdf,.doc,.docx" required>
+        <p class="note">Accepted formats: PDF, DOC, DOCX</p>
+
+        <br>
+
+        <label><strong>Upload Job Description (PDF)</strong></label><br>
+        <input type="file" name="job_pdf" accept=".pdf" required>
+        <p class="note">Upload the job profile you want to match</p>
+
+        <br><br>
+
+        <button type="submit">🔍 Check Match</button>
+    </form>
+</div>
+
+</body>
+</html>

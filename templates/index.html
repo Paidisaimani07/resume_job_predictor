@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Job Predictor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        #root {
+            min-height: 100vh;
+        }
+        
+        .app-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-brand {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links button:hover,
+        .nav-links button.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .nav-links button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        /* Page Styles */
+        .page {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Home Page */
+        .home-page {
+            text-align: center;
+            color: white;
+        }
+        
+        .hero {
+            margin: 3rem 0;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .cta-button:hover {
+            background-color: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .feature-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin: 1rem 0;
+        }
+        
+        .feature-card p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .how-to-section {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .how-to-section h2 {
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .steps {
+            text-align: left;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .step {
+            margin: 1rem 0;
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        /* Upload Page */
+        .upload-page {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .upload-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .upload-card h2 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .upload-zone {
+            border-radius: 10px;
+            padding: 3rem;
+            background-color: #f8f9fa;
+            border: 3px dashed #667eea;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 1.5rem 0;
+        }
+        
+        .upload-zone:hover {
+            background-color: #f0f0ff;
+            border-color: #764ba2;
+        }
+        
+        .upload-zone.dragging {
+            background-color: #e8d5f2;
+            border-color: #764ba2;
+        }
+        
+        .upload-zone p {
+            color: #666;
+            margin: 0.5rem 0;
+        }
+        
+        .upload-zone .highlight {
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        #resume-input {
+            display: none;
+        }
+        
+        .file-name {
+            color: #667eea;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+        
+        .error-message {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #ffc107;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .upload-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .upload-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .upload-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .loading {
+            text-align: center;
+            color: white;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Results Page */
+        .results-page {
+            color: white;
+        }
+        
+        .results-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .results-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .job-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            color: #333;
+            border-left: 5px solid #667eea;
+        }
+        
+        .job-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 45px rgba(0, 0, 0, 0.3);
+        }
+        
+        .job-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        
+        .job-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .match-badge {
+            background-color: #4CAF50;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .match-bar-container {
+            width: 100%;
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        
+        .match-bar {
+            height: 100%;
+            transition: width 0.6s ease;
+            border-radius: 10px;
+        }
+        
+        .experience-level {
+            display: inline-block;
+            background-color: #667eea;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+        
+        .experience-level.junior {
+            background-color: #4CAF50;
+        }
+        
+        .experience-level.mid {
+            background-color: #2196F3;
+        }
+        
+        .experience-level.senior {
+            background-color: #ff6b6b;
+        }
+        
+        .job-section {
+            margin: 1.5rem 0;
+        }
+        
+        .job-section-title {
+            font-weight: bold;
+            color: #764ba2;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .job-content {
+            line-height: 1.6;
+            color: #555;
+            max-height: 80px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .skill-tag {
+            background-color: #f0f0ff;
+            color: #667eea;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            border: 1px solid #667eea;
+        }
+        
+        .salary-range {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 1rem;
+        }
+        
+        .job-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+        
+        .company-name {
+            color: #667eea;
+            font-weight: bold;
+            max-width: 60%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .location-badge {
+            background-color: #f0f0ff;
+            color: #667eea;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+        
+        .posting-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+            padding: 0.8rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .posted-days {
+            color: #666;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .source-badge {
+            background-color: #667eea;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .apply-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            width: 100%;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .apply-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .back-button {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+        
+        .back-button:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .analyze-button {
+            background-color: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: 2px solid white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-left: 1rem;
+        }
+        
+        .analyze-button:hover {
+            background-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        /* Analytics Modal */
+        .analytics-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+        
+        .analytics-modal {
+            background-color: white;
+            border-radius: 20px;
+            max-width: 1200px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .analytics-close {
+            position: sticky;
+            top: 0;
+            text-align: right;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px 20px 0 0;
+            z-index: 1001;
+        }
+        
+        .analytics-close button {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .analytics-close button:hover {
+            background: rgba(255, 255, 255, 0.6);
+        }
+        
+        .analytics-title {
+            text-align: center;
+            color: #333;
+            font-size: 2rem;
+            margin: 1.5rem 0;
+            padding: 0 1.5rem;
+        }
+        
+        .analytics-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background-color: #f8f9fa;
+        }
+        
+        .summary-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #667eea;
+            text-align: center;
+        }
+        
+        .summary-label {
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .summary-value {
+            font-size: 1.5rem;
+            color: #667eea;
+            font-weight: bold;
+            word-break: break-word;
+            max-height: 100px;
+            overflow-y: auto;
+        }
+        
+        .analytics-charts {
+            padding: 2rem 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+        }
+        
+        .chart-container {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid #667eea;
+        }
+        
+        .chart-container h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .chart-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        
+        /* Match Percentage Display */
+        .match-percentage {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .percentage-bar {
+            flex: 1;
+            height: 24px;
+            background-color: #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .percentage-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.6s ease;
+            border-radius: 12px;
+        }
+        
+        .job-link-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            width: 100%;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .job-link-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* Education and Internship Sections */
+        .analytics-section {
+            padding: 2rem 1.5rem;
+            border-top: 2px solid #f0f0f0;
+        }
+        
+        .section-title {
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .detail-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .detail-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .detail-card.experience-card {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            border-left-color: #f39c12;
+        }
+        
+        .detail-label {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .detail-value {
+            font-size: 1rem;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .detail-info {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.5;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .analytics-charts {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .analytics-summary {
+                grid-template-columns: 1fr;
+            }
+            
+            .analyze-button {
+                display: block;
+                width: 100%;
+                margin: 1rem 0 0 0;
+            }
+            
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* New Analytics Styles */
+        .analytics-section-divider {
+            padding: 2rem 1.5rem 1rem 1.5rem;
+            border-top: 3px solid #667eea;
+            margin-top: 2rem;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+        }
+        
+        .analytics-section-divider h2 {
+            color: #333;
+            font-size: 1.8rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            padding: 1.5rem;
+            background-color: #f8f9fa;
+        }
+        
+        .metric-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+        }
+        
+        .metric-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin: 0.5rem 0;
+        }
+        
+        .metric-label {
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .analytics-grid-2col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 2rem;
+            padding: 2rem 1.5rem;
+        }
+        
+        .chart-container.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        @media (max-width: 1024px) {
+            .analytics-grid-2col {
+                grid-template-columns: 1fr;
+            }
+            
+            .chart-container.full-width {
+                grid-column: auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .analytics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .metric-card {
+                padding: 1rem;
+            }
+            
+            .metric-value {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <!-- React CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- App Script -->
+    <script>
+        // Resume Job Predictor - React App
+        const e = React.createElement;
+
+        // Home Page Component
+        function HomePage({ onNavigate }) {
+          return e('div', { className: 'page home-page' },
+            e('div', { className: 'hero' },
+              e('h1', null, '🚀 Resume Job Predictor'),
+              e('p', { className: 'subtitle' },
+                'Discover Your Perfect Career Path with AI'
+              ),
+              e('button', { 
+                className: 'cta-button', 
+                onClick: () => onNavigate('upload') 
+              }, '🔍 Find Jobs Now')
+            ),
+            
+            e('div', { className: 'how-to-section' },
+              e('h2', null, 'How It Works'),
+              e('div', { className: 'steps' },
+                e('div', { className: 'step' }, '1️⃣ Upload your resume'),
+                e('div', { className: 'step' }, '2️⃣ Our AI analyzes your skills & experience'),
+                e('div', { className: 'step' }, '3️⃣ Get 5 personalized job recommendations'),
+                e('div', { className: 'step' }, '4️⃣ Explore detailed job information')
+              )
+            ),
+            
+            e('div', { className: 'features' },
+              e('div', { className: 'feature-card' },
+                e('div', { className: 'feature-icon' }, '🤖'),
+                e('h3', null, 'AI-Powered'),
+                e('p', null, 'Uses advanced AI to understand your resume and match it with relevant jobs')
+              ),
+              e('div', { className: 'feature-card' },
+                e('div', { className: 'feature-icon' }, '⚡'),
+                e('h3', null, 'Instant Results'),
+                e('p', null, 'Get instant job recommendations based on your profile')
+              ),
+              e('div', { className: 'feature-card' },
+                e('div', { className: 'feature-icon' }, '🎯'),
+                e('h3', null, 'Personalized'),
+                e('p', null, 'Each recommendation is tailored to your unique skills')
+              ),
+              e('div', { className: 'feature-card' },
+                e('div', { className: 'feature-icon' }, '📱'),
+                e('h3', null, 'Mobile Friendly'),
+                e('p', null, 'Access and explore jobs on any device')
+              )
+            )
+          );
+        }
+
+        // Upload Page Component
+        function UploadPage({ onNavigate, onJobsFound }) {
+          const [file, setFile] = React.useState(null);
+          const [loading, setLoading] = React.useState(false);
+          const [error, setError] = React.useState('');
+          const [dragActive, setDragActive] = React.useState(false);
+
+          const handleDrag = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (e.type === 'dragenter' || e.type === 'dragover') {
+              setDragActive(true);
+            } else if (e.type === 'dragleave') {
+              setDragActive(false);
+            }
+          };
+
+          const handleDrop = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            setDragActive(false);
+            
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+              setFile(e.dataTransfer.files[0]);
+              setError('');
+            }
+          };
+
+          const handleFileChange = (e) => {
+            if (e.target.files && e.target.files[0]) {
+              setFile(e.target.files[0]);
+              setError('');
+            }
+          };
+
+          const handleUpload = async () => {
+            if (!file) {
+              setError('Please select a file');
+              return;
+            }
+
+            setLoading(true);
+            setError('');
+
+            try {
+              const formData = new FormData();
+              formData.append('resume', file);
+
+              const response = await fetch('/api/upload-resume', {
+                method: 'POST',
+                body: formData
+              });
+
+              const data = await response.json();
+
+              if (!response.ok) {
+                throw new Error(data.error || 'Upload failed');
+              }
+
+              onJobsFound(data.jobs);
+              onNavigate('results');
+            } catch (err) {
+              setError(err.message || 'Error uploading resume');
+              setLoading(false);
+            }
+          };
+
+          return e('div', { className: 'page upload-page' },
+            e('div', { className: 'upload-card' },
+              e('h2', null, '📄 Upload Your Resume'),
+              
+              error && e('div', { className: 'error-message' }, error),
+              
+              e('div', {
+                className: `upload-zone ${dragActive ? 'dragging' : ''}`,
+                onDragEnter: handleDrag,
+                onDragLeave: handleDrag,
+                onDragOver: handleDrag,
+                onDrop: handleDrop,
+                onClick: () => document.getElementById('resume-input').click()
+              },
+                file ? 
+                  e('div', null,
+                    e('p', { style: { fontSize: '1.5rem' } }, '✅'),
+                    e('p', null, 'File selected:'),
+                    e('div', { className: 'file-name' }, file.name)
+                  ) :
+                  e('div', null,
+                    e('p', { style: { fontSize: '2rem' } }, '📤'),
+                    e('p', null, 'Drag and drop your resume here'),
+                    e('p', null, 'or'),
+                    e('p', { className: 'highlight' }, 'Click to select')
+                  )
+              ),
+              
+              e('input', {
+                id: 'resume-input',
+                type: 'file',
+                accept: '.pdf,.txt,.doc,.docx',
+                onChange: handleFileChange
+              }),
+              
+              e('p', { style: { textAlign: 'center', color: '#999', fontSize: '0.9rem', marginTop: '1rem' } },
+                'Supported formats: PDF, TXT, DOC, DOCX'
+              ),
+              
+              e('button', {
+                className: 'upload-button',
+                onClick: handleUpload,
+                disabled: loading || !file
+              }, loading ? 'Processing...' : '🚀 Find My Jobs')
+            )
+          );
+        }
+
+        // Results Page Component
+        // Helper function to clean HTML and extra content
+        function cleanDescription(text) {
+          if (!text) return 'Remote job opportunity';
+          // Remove HTML tags
+          let cleaned = text.replace(/<[^>]*>/g, '');
+          // Decode HTML entities
+          const textarea = document.createElement('textarea');
+          textarea.innerHTML = cleaned;
+          cleaned = textarea.value;
+          // Remove extra symbols and multiple spaces
+          cleaned = cleaned.replace(/\s+/g, ' ').trim();
+          // Limit length
+          return cleaned.substring(0, 150);
+        }
+
+        // Analytics Page Component
+        function AnalyticsPage({ onClose }) {
+          const [analytics, setAnalytics] = React.useState(null);
+          const [loading, setLoading] = React.useState(true);
+          const [error, setError] = React.useState('');
+
+          React.useEffect(() => {
+            fetchAnalytics();
+          }, []);
+
+          const fetchAnalytics = async () => {
+            try {
+              const response = await fetch('/api/analyze-resume');
+              const data = await response.json();
+              
+              if (!response.ok) {
+                throw new Error(data.error || 'Failed to generate analytics');
+              }
+              
+              setAnalytics(data.analytics);
+              setLoading(false);
+            } catch (err) {
+              setError(err.message || 'Error generating analytics');
+              setLoading(false);
+            }
+          };
+
+          if (loading) {
+            return e('div', { className: 'analytics-overlay' },
+              e('div', { className: 'analytics-modal' },
+                e('div', { className: 'analytics-close' },
+                  e('button', { onClick: onClose }, '✕')
+                ),
+                e('div', { style: { textAlign: 'center', padding: '2rem' } },
+                  e('p', null, '⏳ Generating your analytics...')
+                )
+              )
+            );
+          }
+
+          if (error) {
+            return e('div', { className: 'analytics-overlay' },
+              e('div', { className: 'analytics-modal' },
+                e('div', { className: 'analytics-close' },
+                  e('button', { onClick: onClose }, '✕')
+                ),
+                e('div', { style: { textAlign: 'center', padding: '2rem', color: '#e74c3c' } },
+                  e('p', null, `❌ ${error}`)
+                )
+              )
+            );
+          }
+
+          return e('div', { className: 'analytics-overlay' },
+            e('div', { className: 'analytics-modal' },
+              e('div', { className: 'analytics-close' },
+                e('button', { onClick: onClose }, '✕')
+              ),
+              
+              e('h2', { className: 'analytics-title' }, '📊 Your Resume Analytics'),
+              
+              e('div', { className: 'analytics-summary' },
+                e('div', { className: 'summary-card' },
+                  e('div', { className: 'summary-label' }, 'Extracted Skills'),
+                  e('div', { className: 'summary-value' }, 
+                    analytics.skills.join(', ') || 'No skills detected'
+                  )
+                ),
+                e('div', { className: 'summary-card' },
+                  e('div', { className: 'summary-label' }, 'Job Titles'),
+                  e('div', { className: 'summary-value' }, 
+                    analytics.job_titles.join(', ') || 'No titles detected'
+                  )
+                ),
+                e('div', { className: 'summary-card' },
+                  e('div', { className: 'summary-label' }, 'Total Opportunities'),
+                  e('div', { className: 'summary-value' }, analytics.total_jobs)
+                ),
+                e('div', { className: 'summary-card' },
+                  e('div', { className: 'summary-label' }, 'Avg Match %'),
+                  e('div', { className: 'summary-value' }, `${analytics.avg_match}%`)
+                )
+              ),
+              
+              e('div', { className: 'analytics-charts' },
+                e('div', { className: 'chart-container' },
+                  e('h3', null, '📈 Skills Proficiency'),
+                  e('img', { src: `data:image/png;base64,${analytics.skills_score}`, alt: 'Skills Score' })
+                ),
+                
+                e('div', { className: 'chart-container' },
+                  e('h3', null, '🎯 Job Match Percentages'),
+                  e('img', { src: `data:image/png;base64,${analytics.match_chart}`, alt: 'Match Chart' })
+                ),
+                
+                e('div', { className: 'chart-container' },
+                  e('h3', null, '💰 Salary Ranges'),
+                  e('img', { src: `data:image/png;base64,${analytics.salary_chart}`, alt: 'Salary Chart' })
+                ),
+                
+                e('div', { className: 'chart-container' },
+                  e('h3', null, '📚 Skills Distribution'),
+                  e('img', { src: `data:image/png;base64,${analytics.skills_pie}`, alt: 'Skills Pie' })
+                ),
+                
+                e('div', { className: 'chart-container' },
+                  e('h3', null, '🏢 Experience Levels'),
+                  e('img', { src: `data:image/png;base64,${analytics.level_chart}`, alt: 'Level Chart' })
+                )
+              )
+            )
+          );
+        }
+
+        function ResultsPage({ jobs, onNavigate }) {
+          const [showAnalytics, setShowAnalytics] = React.useState(false);
+
+          const getMatchColor = (percentage) => {
+            if (percentage >= 90) return '#4CAF50';  // Green - highest match
+            if (percentage >= 50) return '#FFC107';  // Yellow - good match
+            return '#FF9800';  // Orange - partial match
+          };
+
+          const handleAnalyze = () => {
+            setShowAnalytics(true);
+          };
+
+          return e('div', { className: 'page results-page' },
+            e('button', { 
+              className: 'back-button',
+              onClick: () => onNavigate('upload')
+            }, '← Back to Upload'),
+            
+            e('div', { className: 'results-header' },
+              e('h2', null, '🎉 Job Openings Found!'),
+              e('p', null, `Found ${jobs.length} positions posted in the last 1 month matching your profile`),
+              e('button', {
+                className: 'analyze-button',
+                onClick: handleAnalyze
+              }, '📊 Analyze My Profile')
+            ),
+            
+            showAnalytics && e(AnalyticsPage, { onClose: () => setShowAnalytics(false) }),
+            
+            e('div', { className: 'results-grid' },
+              jobs.map((job, index) =>
+                e('div', { className: 'job-card', key: index },
+                  e('div', { className: 'job-card-header' },
+                    e('div', { className: 'job-title' }, job.title || 'Position'),
+                    e('div', { 
+                      className: 'match-badge',
+                      style: { backgroundColor: getMatchColor(job.match_percentage || 70) }
+                    }, `${job.match_percentage || 70}% Match`)
+                  ),
+                  
+                  e('div', { className: 'match-bar-container' },
+                    e('div', { 
+                      className: 'match-bar',
+                      style: { 
+                        width: `${job.match_percentage || 70}%`,
+                        backgroundColor: getMatchColor(job.match_percentage || 70)
+                      }
+                    })
+                  ),
+                  
+                  e('div', { className: 'job-meta' },
+                    e('span', { className: 'company-name' }, job.company || 'Company'),
+                    e('span', { className: 'location-badge' }, job.location || 'Remote')
+                  ),
+                  
+                  e('div', { className: 'posting-info' },
+                    e('span', { className: 'posted-days' }, `Posted ${job.posted_days || 1} day${job.posted_days !== 1 ? 's' : ''} ago`),
+                    e('span', { className: 'source-badge' }, job.source || 'Job Board')
+                  ),
+                  
+                  e('div', { className: 'job-section' },
+                    e('div', { className: 'job-section-title' }, 'Description'),
+                    e('div', { className: 'job-content' }, cleanDescription(job.description))
+                  ),
+                  
+                  e('div', { className: 'salary-range' },
+                    job.salary_range || 'Competitive'
+                  ),
+                  
+                  e('a', {
+                    href: job.job_link || '#',
+                    target: '_blank',
+                    rel: 'noopener noreferrer',
+                    className: 'apply-button'
+                  }, '🔗 View Job & Apply')
+                )
+              )
+            )
+          );
+        }
+
+        // Main App Component
+        function App() {
+          const [currentPage, setCurrentPage] = React.useState('home');
+          const [jobs, setJobs] = React.useState([]);
+
+          const handleNavigate = (page) => {
+            setCurrentPage(page);
+          };
+
+          const handleJobsFound = (foundJobs) => {
+            setJobs(foundJobs);
+          };
+
+          return e('div', { className: 'app-container' },
+            // Navigation Bar
+            e('nav', null,
+              e('div', { className: 'nav-brand' }, '💼 Resume Job Predictor'),
+              e('div', { className: 'nav-links' },
+                e('button', {
+                  className: currentPage === 'home' ? 'active' : '',
+                  onClick: () => handleNavigate('home')
+                }, '🏠 Home'),
+                e('button', {
+                  className: currentPage === 'upload' ? 'active' : '',
+                  onClick: () => handleNavigate('upload')
+                }, '📤 Find Jobs'),
+                e('button', {
+                  className: currentPage === 'results' ? 'active' : '',
+                  onClick: () => handleNavigate('results'),
+                  disabled: jobs.length === 0
+                }, '💼 Results')
+              )
+            ),
+            
+            // Main Content
+            e('div', { className: 'main-content' },
+              currentPage === 'home' && e(HomePage, { onNavigate: handleNavigate }),
+              currentPage === 'upload' && e(UploadPage, { 
+                onNavigate: handleNavigate,
+                onJobsFound: handleJobsFound
+              }),
+              currentPage === 'results' && e(ResultsPage, { 
+                jobs: jobs,
+                onNavigate: handleNavigate
+              })
+            )
+          );
+        }
+
+        // Render App
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(React.createElement(App));
+    </script>
+</body>
+</html>
